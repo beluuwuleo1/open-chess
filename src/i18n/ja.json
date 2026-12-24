@@ -315,7 +315,13 @@
     "etaSeconds_one": "残り約 {{count}} 秒",
     "etaSeconds_other": "残り約 {{count}} 秒",
     "etaMinutes_one": "残り約 {{count}} 分",
-    "etaMinutes_other": "残り約 {{count}} 分"
+    "etaMinutes_other": "残り約 {{count}} 分",
+    "aiButton": "AI で分析",
+    "aiWorking": "AI が対局を分析しています…",
+    "aiNeedKey": "AI 分析を使うには設定で API キーを追加してください。",
+    "aiError": "AI 分析に失敗しました。キー、エンドポイント、接続を確認してください。",
+    "aiResult": "AI コーチ",
+    "aiDisclosure": "対局の PGN は設定した AI プロバイダーに送信されます。"
   },
   "puzzles": {
     "title": "パズル",
@@ -732,7 +738,13 @@
     "source": "GitHub のソースコード",
     "showToken": "トークンを表示",
     "hideToken": "トークンを隠す",
-    "backupSub": "プロフィールで、データをファイルに書き出したりバックアップを復元したりできます"
+    "backupSub": "プロフィールで、データをファイルに書き出したりバックアップを復元したりできます",
+    "aiTitle": "AI 対局分析（BYOK）",
+    "aiHelp": "自分の API キーを追加すると、対局後に AI による解説を利用できます。Stockfish のローカル分析は引き続き無料で、キーは不要です。",
+    "aiKey": "AI API キー",
+    "aiEndpoint": "API エンドポイント",
+    "aiModel": "モデル",
+    "aiPrivacy": "キーはこの端末に保存され、バックアップには含まれません。分析を依頼すると、棋譜 PGN が設定したサービスに送信されます。信頼できるサービスのみ使用してください。"
   },
   "training": {
     "title": "あなたの弱点",
