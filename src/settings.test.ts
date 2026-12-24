@@ -2,18 +2,19 @@ import { describe, expect, it } from 'vitest'
 import { backupSettings, detectLang, mergeSettings, settingsPatch, useSettings } from './settings'
 
 describe('settings in backups', () => {
-  const current = { ...useSettings.getState(), lichessToken: 'lip_secret' }
+  const current = { ...useSettings.getState(), lichessToken: 'lip_secret', aiApiKey: 'ai_secret' }
 
   it('leaves the Lichess token out of a backup', () => {
     const b = backupSettings(current) as unknown as Record<string, unknown>
     expect(b.lichessToken).toBeUndefined()
+    expect(b.aiApiKey).toBeUndefined()
     expect(b.set).toBeUndefined()
     expect(b.board).toBe(current.board)
   })
 
   it('restores only known, well-typed values and never the token', () => {
     const patch = settingsPatch(
-      { board: 'blue', pieces: 'no-such-set', sound: 'yes', reviewDepth: 18, lichessToken: 'evil', extra: 1, assist: { eval: true, bogus: true, threats: 1 } },
+      { board: 'blue', pieces: 'no-such-set', sound: 'yes', reviewDepth: 18, lichessToken: 'evil', aiApiKey: 'evil-ai', extra: 1, assist: { eval: true, bogus: true, threats: 1 } },
       current,
     )
     expect(patch).toEqual({ board: 'blue', reviewDepth: 18, assist: { ...current.assist, eval: true } })
@@ -40,7 +41,12 @@ describe('saved settings on load', () => {
     expect(merged.theme).toBe(defaults.theme)
     expect(merged.lang).toBe(defaults.lang)
     expect(merged.lichessToken).toBe('lip_x')
+    expect(merged.aiApiKey).toBe('')
     expect(merged.set).toBe(defaults.set)
+  })
+
+  it('keeps the AI key in local settings while backups exclude it', () => {
+    expect(mergeSettings({ aiApiKey: 'ai_local_secret' }, defaults).aiApiKey).toBe('ai_local_secret')
   })
 
   it('survives a missing or corrupt save', () => {

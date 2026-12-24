@@ -65,13 +65,13 @@ const page = (C: ComponentType) => () => createElement(C)
 /** Every screen of the app: App builds the routes, Layout the navigation and placeholders, useRouteChange the tab titles. */
 export const APP_ROUTES: AppRoute[] = [
   { path: '', element: page(Home), skeleton: 'hub', nav: { label: 'nav.home', icon: 'home', rail: 'top', mobile: 'bar' } },
-  { path: 'play', element: page(PlayHub), title: 'nav.play', skeleton: 'hub', nav: { label: 'nav.play', icon: 'play', rail: 'top', mobile: 'bar' } },
+  { path: 'play', element: page(PlayHub), title: 'nav.play', skeleton: 'hub', nav: { label: 'nav.play', icon: 'play', rail: 'top', mobile: 'more' } },
   { path: 'league', element: page(League), title: 'league.title', skeleton: 'hub', nav: { label: 'league.title', icon: 'league', rail: 'top', mobile: 'more' } },
   { path: 'variants', element: page(VariantsHub), title: 'variants.title', skeleton: 'hub', nav: { label: 'variants.title', icon: 'variants', rail: 'top', mobile: 'more' } },
   { path: 'puzzles', element: page(PuzzlesHub), title: 'nav.puzzles', skeleton: 'hub', nav: { label: 'nav.puzzles', icon: 'puzzles', rail: 'top', mobile: 'bar' } },
   { path: 'lessons', element: page(Lessons), title: 'nav.learn', skeleton: 'hub', nav: { label: 'nav.learn', icon: 'learn', rail: 'top', mobile: 'bar' } },
   { path: 'openings', element: page(Openings), title: 'nav.openings', skeleton: 'board', nav: { label: 'nav.openings', icon: 'openings', rail: 'top', mobile: 'more' } },
-  { path: 'analysis', element: page(Analysis), title: 'nav.analysis', skeleton: 'board', nav: { label: 'nav.analysis', icon: 'analysis', rail: 'top', mobile: 'more' } },
+  { path: 'analysis', element: page(Analysis), title: 'nav.analysis', skeleton: 'board', nav: { label: 'nav.analysis', icon: 'analysis', rail: 'top', mobile: 'bar' } },
   { path: 'games', element: page(Games), title: 'nav.games', skeleton: 'hub', nav: { label: 'nav.games', icon: 'games', rail: 'top', mobile: 'more' } },
   { path: 'import', element: page(Import), title: 'nav.import', skeleton: 'hub', nav: { label: 'nav.import', icon: 'import', rail: 'top', mobile: 'more' } },
   { path: 'profile', element: page(Profile), title: 'nav.profile', skeleton: 'hub', nav: { label: 'nav.profile', icon: 'profile', rail: 'bottom', mobile: 'more' } },

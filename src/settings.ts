@@ -57,6 +57,10 @@ export interface Settings {
   assist: AssistSettings
   /** optional personal token: the Lichess opening explorer requires one */
   lichessToken: string
+  /** Optional OpenAI-compatible endpoint and model for user-provided AI analysis. */
+  aiApiKey: string
+  aiBaseUrl: string
+  aiModel: string
   set: (patch: Partial<Omit<Settings, 'set'>>) => void
 }
 
@@ -78,6 +82,9 @@ export const useSettings = create<Settings>()(
       reviewDepth: 14,
       assist: { eval: false, threats: false, suggest: false, feedback: true, engine: false },
       lichessToken: '',
+      aiApiKey: '',
+      aiBaseUrl: 'https://api.openai.com/v1',
+      aiModel: 'gpt-4o-mini',
       set: (patch) => set(patch),
     }),
     {
@@ -90,13 +97,14 @@ export const useSettings = create<Settings>()(
   ),
 )
 
-/** Settings that go into a backup: everything but the Lichess token, a personal credential. */
-export type BackupSettings = Omit<Settings, 'set' | 'lichessToken'>
+/** Settings that go into a backup: personal credentials (Lichess and AI API keys) are excluded. */
+export type BackupSettings = Omit<Settings, 'set' | 'lichessToken' | 'aiApiKey'>
 
 export function backupSettings(s: Settings = useSettings.getState()): BackupSettings {
   const out: Record<string, unknown> = { ...s }
   delete out.set
   delete out.lichessToken
+  delete out.aiApiKey
   return out as unknown as BackupSettings
 }
 
@@ -115,7 +123,7 @@ export function settingsPatch(raw: unknown, current: Settings): Partial<BackupSe
   for (const [k, v] of Object.entries(raw)) {
     const key = k as keyof Settings
     const now = current[key]
-    if (key === 'set' || key === 'lichessToken' || !(key in current) || typeof v !== typeof now) continue
+    if (key === 'set' || key === 'lichessToken' || key === 'aiApiKey' || !(key in current) || typeof v !== typeof now) continue
     if (CHOICES[key] && !CHOICES[key].includes(v as string)) continue
     if (typeof now === 'object' && now) {
       // nested flags (assist): only known keys of the same type
@@ -131,8 +139,10 @@ export function settingsPatch(raw: unknown, current: Settings): Partial<BackupSe
  * and values a newer or older version doesn't know are dropped instead of breaking the UI.
  */
 export function mergeSettings(persisted: unknown, current: Settings): Settings {
-  const token = (persisted as { lichessToken?: unknown } | null)?.lichessToken
-  return { ...current, ...settingsPatch(persisted, current), ...(typeof token === 'string' ? { lichessToken: token } : {}) }
+  const saved = persisted as { lichessToken?: unknown; aiApiKey?: unknown } | null
+  const token = saved?.lichessToken
+  const aiKey = saved?.aiApiKey
+  return { ...current, ...settingsPatch(persisted, current), ...(typeof token === 'string' ? { lichessToken: token } : {}), ...(typeof aiKey === 'string' ? { aiApiKey: aiKey } : {}) }
 }
 
 const lightQuery = () => (typeof matchMedia === 'undefined' ? null : matchMedia('(prefers-color-scheme: light)'))

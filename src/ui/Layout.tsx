@@ -142,7 +142,7 @@ export function Layout() {
         </div>
       </nav>
 
-      <main ref={main} id="main" tabIndex={-1} className="app-main min-w-0 flex-1 overflow-y-auto">
+      <main ref={main} id="main" tabIndex={-1} className={`app-main min-w-0 flex-1 overflow-y-auto ${location.pathname === '/' ? 'app-main-home' : ''}`}>
         <ErrorBoundary resetKey={location.pathname}>
           <Suspense fallback={skeletonFor(location.pathname) === 'board' ? <BoardScreenSkeleton /> : <HubSkeleton />}>
             <Outlet />
@@ -150,9 +150,9 @@ export function Layout() {
         </ErrorBoundary>
       </main>
 
-      {/* Mobile bottom bar */}
+      {/* Mobile liquid-glass dock */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-(--z-nav) grid grid-cols-5 border-t border-line bg-rail pb-[var(--inset-bottom)] lg:hidden"
+        className="mobile-glass-dock fixed inset-x-3 bottom-[calc(8px+var(--inset-bottom))] z-(--z-nav) grid grid-cols-5 lg:hidden"
         aria-label={t('nav.main')}
       >
         {mobileMain.map((i) => {
@@ -186,6 +186,8 @@ export function Layout() {
           <span className="max-w-full truncate">{t('nav.more')}</span>
         </button>
       </nav>
+
+      {location.pathname === '/' && <Link to="/play" className="home-floating-play lg:hidden">Play</Link>}
 
       {/* More sheet (mobile): the native modal gives the focus trap, Esc and the backdrop */}
       <dialog

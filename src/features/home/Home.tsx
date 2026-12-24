@@ -58,21 +58,21 @@ export function Home() {
         : t('home.leagueStart')
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-8 pt-4 lg:px-6 lg:pt-6">
+    <div className="home-screen mx-auto max-w-6xl px-4 pb-32 pt-4 lg:px-6 lg:pt-6">
       <div className="mb-5 flex items-center gap-3 lg:hidden">
         <Logo size={34} />
         <span className="text-xl font-extrabold tracking-tight">Open Chess</span>
       </div>
       <h1 className="mb-4 text-xl font-extrabold tracking-tight text-balance lg:text-2xl">{t('home.greeting')}</h1>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="home-layout grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="grid content-start gap-3">
           <div className={CARD_ITEM} data-pointer-tilt>
             <LinkRow to="/play" size="hero" icon={<PieceIcon piece="n" color="w" size={50} />} title={t('home.playBot')} sub={t('home.playBotSub')} />
           </div>
 
           {/* the other ways to play, one tap away and above everything else */}
-          <ul role="list" className="grid grid-cols-3 gap-3">
+          <ul role="list" className="home-horizontal home-mode-row">
             <ModeTile to="/league" title={t('league.title')} sub={leagueSub} testId="home-league" />
             <ModeTile to="/play?tab=challenges" title={t('bots.group.challenge')} sub={t('home.challengesCount', { count: CHALLENGE_BOTS.length })} testId="home-challenges" />
             <ModeTile to="/variants" title={t('variants.title')} sub={t('home.variantsCount', { count: VARIANTS.length })} testId="home-variants" />
@@ -116,7 +116,7 @@ export function Home() {
             </ul>
           </Panel>
 
-          <ul role="list" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <ul role="list" className="home-horizontal home-tile-row">
             <Tile to="/puzzles/rated" title={t('home.puzzles')} sub={rating ? t('home.ratingValue', { rating: rating.rating }) : undefined} />
             <Tile
               to="/puzzles/rush/3"

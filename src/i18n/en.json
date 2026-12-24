@@ -315,7 +315,13 @@
     "etaSeconds_one": "About {{count}} second left",
     "etaSeconds_other": "About {{count}} seconds left",
     "etaMinutes_one": "About {{count}} minute left",
-    "etaMinutes_other": "About {{count}} minutes left"
+    "etaMinutes_other": "About {{count}} minutes left",
+    "aiButton": "Analyze with AI",
+    "aiWorking": "AI is analyzing your game…",
+    "aiNeedKey": "Add an API key in Settings to use AI analysis.",
+    "aiError": "AI analysis failed. Check your key, endpoint and connection.",
+    "aiResult": "AI coach",
+    "aiDisclosure": "This sends the game PGN to your configured AI provider."
   },
   "puzzles": {
     "title": "Puzzles",
@@ -732,7 +738,13 @@
     "source": "Source code on GitHub",
     "showToken": "Show token",
     "hideToken": "Hide token",
-    "backupSub": "Export your data to a file or restore a backup, on your profile"
+    "backupSub": "Export your data to a file or restore a backup, on your profile",
+    "aiTitle": "AI game analysis (BYOK)",
+    "aiHelp": "Add your own API key for an optional AI explanation after a game. The local Stockfish review remains free and works without this.",
+    "aiKey": "Your AI API key",
+    "aiEndpoint": "API endpoint",
+    "aiModel": "Model",
+    "aiPrivacy": "Your key is stored in this browser/app on this device and excluded from backups. When you request analysis, the game PGN is sent to the endpoint you configure. Only use an endpoint you trust."
   },
   "training": {
     "title": "Your weak spots",

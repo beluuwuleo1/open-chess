@@ -315,7 +315,13 @@
     "etaSeconds_one": "Environ {{count}} seconde restante",
     "etaSeconds_other": "Environ {{count}} secondes restantes",
     "etaMinutes_one": "Environ {{count}} minute restante",
-    "etaMinutes_other": "Environ {{count}} minutes restantes"
+    "etaMinutes_other": "Environ {{count}} minutes restantes",
+    "aiButton": "Analyser avec l’IA",
+    "aiWorking": "L’IA analyse votre partie…",
+    "aiNeedKey": "Ajoutez une clé API dans les paramètres pour utiliser l’analyse IA.",
+    "aiError": "Échec de l’analyse IA. Vérifiez la clé, le point de terminaison et la connexion.",
+    "aiResult": "Coach IA",
+    "aiDisclosure": "Le PGN de la partie sera envoyé au fournisseur IA configuré."
   },
   "puzzles": {
     "title": "Problèmes",
@@ -732,7 +738,13 @@
     "source": "Code source sur GitHub",
     "showToken": "Afficher le jeton",
     "hideToken": "Masquer le jeton",
-    "backupSub": "Exporte tes données dans un fichier ou restaure une sauvegarde, sur ton profil"
+    "backupSub": "Exporte tes données dans un fichier ou restaure une sauvegarde, sur ton profil",
+    "aiTitle": "Analyse IA des parties (BYOK)",
+    "aiHelp": "Ajoutez votre propre clé API pour obtenir une explication facultative après une partie. L’analyse locale Stockfish reste gratuite et fonctionne sans cela.",
+    "aiKey": "Votre clé API IA",
+    "aiEndpoint": "Point de terminaison API",
+    "aiModel": "Modèle",
+    "aiPrivacy": "La clé est stockée sur cet appareil et exclue des sauvegardes. Lorsque vous demandez une analyse, le PGN est envoyé au service configuré. Utilisez uniquement un service de confiance."
   },
   "training": {
     "title": "Vos points faibles",

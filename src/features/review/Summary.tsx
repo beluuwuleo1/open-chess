@@ -7,6 +7,7 @@ import { EvalGraph } from './EvalGraph'
 import { MIN_RATED_MOVES, QUALITY_ORDER, countQualities, estimateRating, type MoveReview, type Quality } from './classify'
 import { moveNumberLabel } from './moveNumber'
 import { qualityText } from './qualityText'
+import { AIReview } from './AIReview'
 
 // the two players' columns; both tables share them so the figures line up
 const COL = 'w-[88px] pl-3 text-center'
@@ -90,6 +91,8 @@ export function Summary({
       <button className="btn btn-primary btn-lg mt-4 w-full" onClick={onStart}>
         {t('review.start')}
       </button>
+
+      <AIReview pgn={game.pgn} />
 
       <div className="mt-4">
         <EvalGraph curve={curve} moves={moves} ply={ply} onSelect={onSelect} startFen={startFen} height={72} />

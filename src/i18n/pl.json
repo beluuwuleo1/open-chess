@@ -315,7 +315,13 @@
     "etaSeconds_one": "Pozostało około {{count}} s",
     "etaSeconds_other": "Pozostało około {{count}} s",
     "etaMinutes_one": "Pozostało około {{count}} min",
-    "etaMinutes_other": "Pozostało około {{count}} min"
+    "etaMinutes_other": "Pozostało około {{count}} min",
+    "aiButton": "Analizuj z AI",
+    "aiWorking": "AI analizuje Twoją partię…",
+    "aiNeedKey": "Dodaj klucz API w ustawieniach, aby używać analizy AI.",
+    "aiError": "Analiza AI nie powiodła się. Sprawdź klucz, punkt końcowy i połączenie.",
+    "aiResult": "Trener AI",
+    "aiDisclosure": "PGN partii zostanie wysłany do skonfigurowanego dostawcy AI."
   },
   "puzzles": {
     "title": "Zadania",
@@ -732,7 +738,13 @@
     "source": "Kod źródłowy na GitHubie",
     "showToken": "Pokaż token",
     "hideToken": "Ukryj token",
-    "backupSub": "Wyeksportuj dane do pliku lub przywróć kopię zapasową w swoim profilu"
+    "backupSub": "Wyeksportuj dane do pliku lub przywróć kopię zapasową w swoim profilu",
+    "aiTitle": "Analiza partii AI (BYOK)",
+    "aiHelp": "Dodaj własny klucz API, aby opcjonalnie uzyskać wyjaśnienie AI po partii. Lokalna analiza Stockfish pozostaje bezpłatna i nie wymaga tego ustawienia.",
+    "aiKey": "Twój klucz API AI",
+    "aiEndpoint": "Punkt końcowy API",
+    "aiModel": "Model",
+    "aiPrivacy": "Klucz jest przechowywany na tym urządzeniu i pomijany w kopiach zapasowych. Po wybraniu analizy PGN partii jest wysyłany do skonfigurowanej usługi. Korzystaj tylko z zaufanych usług."
   },
   "training": {
     "title": "Twoje słabe strony",
