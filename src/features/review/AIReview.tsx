@@ -16,8 +16,8 @@ export function AIReview({ pgn }: { pgn: string }) {
     setError(false)
     setResult('')
     try {
-      const base = aiBaseUrl.trim().replace(/\\/+$/, '')
-      if (!/^https:\\/\\//i.test(base)) throw new Error('Invalid endpoint')
+      const base = aiBaseUrl.trim().replace(/\/+$/, '')
+      if (!/^https:\/\//i.test(base)) throw new Error('Invalid endpoint')
       const response = await fetch(`${base}/chat/completions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${aiApiKey.trim()}` },
@@ -26,14 +26,14 @@ export function AIReview({ pgn }: { pgn: string }) {
           temperature: 0.3,
           messages: [
             { role: 'system', content: 'You are a patient chess coach. Analyze the supplied completed chess game PGN. Explain the opening plan, the three most important turning points with move numbers, tactical or strategic mistakes, what each player did well, and 3 practical lessons. Be accurate, distinguish engine facts from your own assessment, and do not invent engine evaluations.' },
-            { role: 'user', content: `Please analyze this completed game:\\n\\n${pgn.slice(0, 30000)}` },
+            { role: 'user', content: `Please analyze this completed game:\n\n${pgn.slice(0, 30000)}` },
           ],
         }),
       })
       if (!response.ok) throw new Error(`API error ${response.status}`)
       const data = await response.json() as { choices?: { message?: { content?: string | { text?: string }[] } }[] }
       const content = data.choices?.[0]?.message?.content
-      const text = typeof content === 'string' ? content : Array.isArray(content) ? content.map((part) => part.text ?? '').join('\\n') : ''
+      const text = typeof content === 'string' ? content : Array.isArray(content) ? content.map((part) => part.text ?? '').join('\n') : ''
       if (!text.trim()) throw new Error('Empty response')
       setResult(text)
     } catch {
