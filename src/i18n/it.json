@@ -315,7 +315,13 @@
     "etaSeconds_one": "Circa {{count}} secondo rimanente",
     "etaSeconds_other": "Circa {{count}} secondi rimanenti",
     "etaMinutes_one": "Circa {{count}} minuto rimanente",
-    "etaMinutes_other": "Circa {{count}} minuti rimanenti"
+    "etaMinutes_other": "Circa {{count}} minuti rimanenti",
+    "aiButton": "Analizza con IA",
+    "aiWorking": "L’IA sta analizzando la partita…",
+    "aiNeedKey": "Aggiungi una chiave API nelle impostazioni per usare l’analisi IA.",
+    "aiError": "Analisi IA non riuscita. Controlla la chiave, l’endpoint e la connessione.",
+    "aiResult": "Coach IA",
+    "aiDisclosure": "Il PGN della partita viene inviato al provider IA configurato."
   },
   "puzzles": {
     "title": "Problemi",
@@ -732,7 +738,13 @@
     "source": "Codice sorgente su GitHub",
     "showToken": "Mostra token",
     "hideToken": "Nascondi token",
-    "backupSub": "Esporta i tuoi dati in un file o ripristina un backup, nel tuo profilo"
+    "backupSub": "Esporta i tuoi dati in un file o ripristina un backup, nel tuo profilo",
+    "aiTitle": "Analisi delle partite con IA (BYOK)",
+    "aiHelp": "Aggiungi la tua chiave API per una spiegazione IA facoltativa dopo una partita. L’analisi locale Stockfish resta gratuita e non ne ha bisogno.",
+    "aiKey": "La tua chiave API IA",
+    "aiEndpoint": "Endpoint API",
+    "aiModel": "Modello",
+    "aiPrivacy": "La chiave è salvata su questo dispositivo ed esclusa dai backup. Quando richiedi un’analisi, il PGN viene inviato al servizio configurato. Usa solo un servizio fidato."
   },
   "training": {
     "title": "I tuoi punti deboli",
