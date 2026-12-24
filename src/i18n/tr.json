@@ -315,7 +315,13 @@
     "etaSeconds_one": "Yaklaşık {{count}} saniye kaldı",
     "etaSeconds_other": "Yaklaşık {{count}} saniye kaldı",
     "etaMinutes_one": "Yaklaşık {{count}} dakika kaldı",
-    "etaMinutes_other": "Yaklaşık {{count}} dakika kaldı"
+    "etaMinutes_other": "Yaklaşık {{count}} dakika kaldı",
+    "aiButton": "Yapay zekâ ile analiz et",
+    "aiWorking": "Yapay zekâ oyununuzu analiz ediyor…",
+    "aiNeedKey": "Yapay zekâ analizini kullanmak için ayarlara bir API anahtarı ekleyin.",
+    "aiError": "Yapay zekâ analizi başarısız oldu. Anahtarı, uç noktayı ve bağlantıyı kontrol edin.",
+    "aiResult": "Yapay zekâ koçu",
+    "aiDisclosure": "Oyunun PGN dosyası yapılandırdığınız yapay zekâ sağlayıcısına gönderilir."
   },
   "puzzles": {
     "title": "Bulmacalar",
@@ -732,7 +738,13 @@
     "source": "GitHub'da kaynak kodu",
     "showToken": "Jetonu göster",
     "hideToken": "Jetonu gizle",
-    "backupSub": "Profilinizde verilerinizi bir dosyaya aktarın veya bir yedeği geri yükleyin"
+    "backupSub": "Profilinizde verilerinizi bir dosyaya aktarın veya bir yedeği geri yükleyin",
+    "aiTitle": "Yapay zekâ oyun analizi (BYOK)",
+    "aiHelp": "Bir oyundan sonra isteğe bağlı yapay zekâ açıklaması almak için kendi API anahtarınızı ekleyin. Yerel Stockfish analizi ücretsizdir ve buna ihtiyaç duymaz.",
+    "aiKey": "Yapay zekâ API anahtarınız",
+    "aiEndpoint": "API uç noktası",
+    "aiModel": "Model",
+    "aiPrivacy": "Anahtar bu cihazda saklanır ve yedeklere eklenmez. Analiz istediğinizde oyun PGN'si yapılandırdığınız hizmete gönderilir. Yalnızca güvendiğiniz hizmetleri kullanın."
   },
   "training": {
     "title": "Zayıf noktalarınız",
