@@ -315,7 +315,13 @@
     "etaSeconds_one": "大约还剩 {{count}} 秒",
     "etaSeconds_other": "大约还剩 {{count}} 秒",
     "etaMinutes_one": "大约还剩 {{count}} 分钟",
-    "etaMinutes_other": "大约还剩 {{count}} 分钟"
+    "etaMinutes_other": "大约还剩 {{count}} 分钟",
+    "aiButton": "使用 AI 分析",
+    "aiWorking": "AI 正在分析你的对局…",
+    "aiNeedKey": "请在设置中添加 API 密钥以使用 AI 分析。",
+    "aiError": "AI 分析失败。请检查密钥、端点和网络连接。",
+    "aiResult": "AI 教练",
+    "aiDisclosure": "对局 PGN 将发送到你配置的 AI 服务提供商。"
   },
   "puzzles": {
     "title": "谜题",
@@ -732,7 +738,13 @@
     "source": "GitHub 上的源代码",
     "showToken": "显示令牌",
     "hideToken": "隐藏令牌",
-    "backupSub": "在个人资料页将数据导出为文件，或恢复备份"
+    "backupSub": "在个人资料页将数据导出为文件，或恢复备份",
+    "aiTitle": "AI 对局分析（自带密钥）",
+    "aiHelp": "添加自己的 API 密钥，以便在对局结束后获取可选的 AI 讲解。Stockfish 本地分析仍然免费且无需此设置。",
+    "aiKey": "你的 AI API 密钥",
+    "aiEndpoint": "API 端点",
+    "aiModel": "模型",
+    "aiPrivacy": "密钥保存在此设备上且不会包含在备份中。请求分析时，对局 PGN 会发送到你配置的服务。请只使用可信服务。"
   },
   "training": {
     "title": "你的薄弱环节",
