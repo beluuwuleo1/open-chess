@@ -14,7 +14,7 @@ describe('settings in backups', () => {
 
   it('restores only known, well-typed values and never the token', () => {
     const patch = settingsPatch(
-      { board: 'blue', pieces: 'no-such-set', sound: 'yes', reviewDepth: 18, lichessToken: 'evil', extra: 1, assist: { eval: true, bogus: true, threats: 1 } },
+      { board: 'blue', pieces: 'no-such-set', sound: 'yes', reviewDepth: 18, lichessToken: 'evil', aiApiKey: 'evil-ai', extra: 1, assist: { eval: true, bogus: true, threats: 1 } },
       current,
     )
     expect(patch).toEqual({ board: 'blue', reviewDepth: 18, assist: { ...current.assist, eval: true } })
