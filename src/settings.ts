@@ -97,7 +97,7 @@ export const useSettings = create<Settings>()(
   ),
 )
 
-/** Settings that go into a backup: everything but the Lichess token, a personal credential. */
+/** Settings that go into a backup: personal credentials (Lichess and AI API keys) are excluded. */
 export type BackupSettings = Omit<Settings, 'set' | 'lichessToken' | 'aiApiKey'>
 
 export function backupSettings(s: Settings = useSettings.getState()): BackupSettings {
@@ -139,8 +139,10 @@ export function settingsPatch(raw: unknown, current: Settings): Partial<BackupSe
  * and values a newer or older version doesn't know are dropped instead of breaking the UI.
  */
 export function mergeSettings(persisted: unknown, current: Settings): Settings {
-  const token = (persisted as { lichessToken?: unknown } | null)?.lichessToken
-  return { ...current, ...settingsPatch(persisted, current), ...(typeof token === 'string' ? { lichessToken: token } : {}) }
+  const saved = persisted as { lichessToken?: unknown; aiApiKey?: unknown } | null
+  const token = saved?.lichessToken
+  const aiKey = saved?.aiApiKey
+  return { ...current, ...settingsPatch(persisted, current), ...(typeof token === 'string' ? { lichessToken: token } : {}), ...(typeof aiKey === 'string' ? { aiApiKey: aiKey } : {}) }
 }
 
 const lightQuery = () => (typeof matchMedia === 'undefined' ? null : matchMedia('(prefers-color-scheme: light)'))
