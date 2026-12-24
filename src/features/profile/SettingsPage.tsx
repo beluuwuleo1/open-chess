@@ -182,6 +182,30 @@ export default function SettingsPage() {
           </div>
         </Panel>
 
+        {/* AI BYOK settings: credentials stay on this device and are never included in backups. */}
+        <Panel className="grid gap-3 p-4">
+          <div>
+            <h2 className="font-bold">{t('settings.aiTitle')}</h2>
+            <p className="mt-1 text-sm text-fg-3">{t('settings.aiHelp')}</p>
+          </div>
+          <div>
+            <label htmlFor="ai-key" className="font-semibold">{t('settings.aiKey')}</label>
+            <div className="mt-2 flex gap-2">
+              <input id="ai-key" type={showToken ? 'text' : 'password'} autoComplete="off" spellCheck={false} className="field min-w-0 flex-1 font-mono text-sm" value={s.aiApiKey} onChange={(e) => s.set({ aiApiKey: e.target.value })} placeholder="sk-…" />
+              <button type="button" className="btn btn-icon" onClick={() => setShowToken((v) => !v)} aria-label={t(showToken ? 'settings.hideToken' : 'settings.showToken')}>{showToken ? <EyeSlash size={20} weight="bold" /> : <Eye size={20} weight="bold" />}</button>
+            </div>
+          </div>
+          <div>
+            <label htmlFor="ai-url" className="font-semibold">{t('settings.aiEndpoint')}</label>
+            <input id="ai-url" type="url" autoComplete="off" className="field mt-2 w-full text-sm" value={s.aiBaseUrl} onChange={(e) => s.set({ aiBaseUrl: e.target.value })} placeholder="https://api.openai.com/v1" />
+          </div>
+          <div>
+            <label htmlFor="ai-model" className="font-semibold">{t('settings.aiModel')}</label>
+            <input id="ai-model" autoComplete="off" className="field mt-2 w-full text-sm" value={s.aiModel} onChange={(e) => s.set({ aiModel: e.target.value })} placeholder="gpt-4o-mini" />
+          </div>
+          <p className="text-xs text-fg-3">{t('settings.aiPrivacy')}</p>
+        </Panel>
+
         {/* the backup lives on the profile; this is the way to it from where people look for data tasks */}
         <LinkRow
           to="/profile#backup"
