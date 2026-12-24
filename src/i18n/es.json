@@ -315,7 +315,13 @@
     "etaSeconds_one": "Queda alrededor de {{count}} segundo",
     "etaSeconds_other": "Quedan alrededor de {{count}} segundos",
     "etaMinutes_one": "Queda alrededor de {{count}} minuto",
-    "etaMinutes_other": "Quedan alrededor de {{count}} minutos"
+    "etaMinutes_other": "Quedan alrededor de {{count}} minutos",
+    "aiButton": "Analizar con IA",
+    "aiWorking": "La IA está analizando tu partida…",
+    "aiNeedKey": "Añade una clave API en Ajustes para usar el análisis con IA.",
+    "aiError": "No se pudo analizar. Comprueba la clave, el endpoint y la conexión.",
+    "aiResult": "Entrenador IA",
+    "aiDisclosure": "Esto envía el PGN de la partida al proveedor de IA configurado."
   },
   "puzzles": {
     "title": "Puzzles",
@@ -732,7 +738,13 @@
     "source": "Código fuente en GitHub",
     "showToken": "Mostrar token",
     "hideToken": "Ocultar token",
-    "backupSub": "Exporta tus datos a un archivo o restaura una copia, en tu perfil"
+    "backupSub": "Exporta tus datos a un archivo o restaura una copia, en tu perfil",
+    "aiTitle": "Análisis de partidas con IA (BYOK)",
+    "aiHelp": "Añade tu propia clave API para obtener una explicación opcional tras una partida. El análisis local de Stockfish sigue siendo gratuito y no necesita esto.",
+    "aiKey": "Tu clave API de IA",
+    "aiEndpoint": "Punto de conexión API",
+    "aiModel": "Modelo",
+    "aiPrivacy": "La clave se guarda en este dispositivo y no se incluye en las copias de seguridad. Al solicitar el análisis, se envía el PGN al servicio configurado. Usa solo un servicio de confianza."
   },
   "training": {
     "title": "Tu talón de Aquiles",
