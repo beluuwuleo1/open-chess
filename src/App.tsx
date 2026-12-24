@@ -47,6 +47,10 @@ function SharedGame() {
 
 export function App() {
   const theme = useResolvedTheme()
+  useEffect(() => {
+    // The Android app is rendered in a WebView; enable the glass material only there.
+    document.documentElement.toggleAttribute('data-liquid-glass', Capacitor.getPlatform() === 'android')
+  }, [])
   const board = useSettings((s) => s.board)
   const lang = useSettings((s) => s.lang)
   const pieces = useSettings((s) => s.pieces)
