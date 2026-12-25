@@ -2,7 +2,7 @@ name: Android debug APK
 
 on:
   push:
-    branches: [feature/ai-game-analysis-byok]
+    branches: [feature/ai-game-analysis-byok, feature/liquid-glass-controls]
   pull_request:
     branches: [main]
   workflow_dispatch:
